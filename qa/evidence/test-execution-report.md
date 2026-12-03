@@ -1,82 +1,100 @@
 # Test execution report — minifs
 
+## 1. Identification
+
 | Field | Value |
 |---|---|
-| Execution ID | RUN-20261203-181456 |
-| Date (UTC) | 2026-12-03T18:14:56Z |
+| Execution ID | QA-RUN-20261203-01 |
+| Date | 2026-12-03 |
 | Repository | pragatiray2017/poc-fs-automate |
-| Base commit | `300ef753ed7227f4729e9667c543d1c86d55c83f` (branch `pragati`) |
-| Code under test | `src/minifs` |
-| Reference data | `qa/golden` (read-only, unmodified) |
-| OS | Linux 6.8.0-1055-gke x86_64 |
-| Python | 3.13.15 |
-| pytest | 9.2.0 |
-| Command | `python -m pytest -v qa/tests --junitxml=qa/evidence/junit.xml` |
-| Raw output | `qa/evidence/pytest-run.log` |
-| JUnit XML | `qa/evidence/junit.xml` |
+| Branch | pragati (baseline commit 300ef75) |
+| Requirement baseline | `specs/stories.md` |
+| Oracle | `qa/golden/expected.json`, `specs/stories.md` |
+| Test design | `qa/design/test-design.md` |
 
-## Summary
+## 2. Environment
 
-| Metric | Count |
+| Field | Value |
 |---|---|
-| Total tests | 29 |
-| Passed | 29 |
+| OS | Linux |
+| Python | 3.13.15 (`/usr/local/bin/python`) |
+| pytest | 9.2.0 |
+| pluggy | 1.7.0 |
+| Command | `set -o pipefail; python -m pytest -v qa/tests --junitxml=qa/evidence/junit.xml 2>&1 \| tee qa/evidence/pytest-run.log` |
+| Working directory | repository root |
+| Data | `qa/golden/` (unmodified) |
+
+## 3. Summary
+
+| Metric | Value |
+|---|---|
+| Total test items | 28 |
+| Passed | 28 |
 | Failed | 0 |
-| Errors | 0 |
-| Skipped | 0 |
 | Blocked | 0 |
+| Skipped | 0 |
 | Pass rate | 100% |
+| Test case IDs | 20 |
+| Test case IDs passed | 20 |
+| Defects found | 0 |
+| Wall time | 0.16 s |
 
-Wall time: 0.158 s.
+Every acceptance criterion in `specs/stories.md` maps to at least one executed test
+(see `qa/design/test-design.md`, section 2).
 
-## Results by test case
+## 4. Results by test case ID
 
-| TC ID | Test | AC / rule | Result |
-|---|---|---|---|
-| TC-FS-001 | `test_tc_fs_001_income_statement_full_january` | US-1 AC1 | PASS |
-| TC-FS-002 | `test_tc_fs_002_income_statement_first_half_of_january` | US-1 AC2 | PASS |
-| TC-FS-003 | `test_tc_fs_003_income_statement_empty_period` | US-1 AC3 | PASS |
-| TC-FS-004 | `test_tc_fs_004_income_statement_single_day` | R1.1 end boundary | PASS |
-| TC-FS-005 | `test_tc_fs_005_income_statement_start_date_inclusive` | R1.1 start boundary | PASS |
-| TC-FS-006 | `test_tc_fs_006_revenue_is_credits_minus_debits` | R1.2 | PASS |
-| TC-FS-007 | `test_tc_fs_007_expenses_are_debits_minus_credits` | R1.3 | PASS |
-| TC-FS-008 | `test_tc_fs_008_income_statement_start_after_end` | A2 (assumed) | PASS |
-| TC-FS-009 | `test_tc_fs_009_income_statement_values_are_decimal` | Interface | PASS |
-| TC-FS-010 | `test_tc_fs_010_income_statement_aggregates_accounts` | R1.2, R1.3 | PASS |
-| TC-FS-011 | `test_tc_fs_011_blank_amounts_load_as_zero` | Interface | PASS |
-| TC-FS-012 | `test_tc_fs_012_balance_sheet_as_of_january_31` | US-2 AC1 | PASS |
-| TC-FS-013 | `test_tc_fs_013_balance_sheet_as_of_january_1` | US-2 AC2 | PASS |
-| TC-FS-014 | `test_tc_fs_014_balance_sheet_as_of_date_inclusive` | R2.1 | PASS |
-| TC-FS-015 | `test_tc_fs_015_balance_sheet_before_any_transaction` | R2.1 | PASS |
-| TC-FS-016 | `test_tc_fs_016_liabilities_are_credit_balances` | R2.3 | PASS |
-| TC-FS-017 | `test_tc_fs_017_equity_includes_current_earnings` | R2.4 | PASS |
-| TC-FS-018 | `test_tc_fs_018_balance_sheet_stays_balanced_on_every_date` | US-2 AC3 | PASS |
-| TC-FS-019 | `test_tc_fs_019_balance_sheet_return_types` | Interface | PASS |
-| TC-FS-020 | `test_tc_fs_020_multi_line_entry_is_balanced` | R3.1 | PASS |
-| TC-FS-021 | `test_tc_fs_021_unbalanced_entry_raises_from_income_statement` | US-3 AC1 | PASS |
-| TC-FS-022 | `test_tc_fs_022_unbalanced_entry_raises_from_balance_sheet` | US-3 AC1 | PASS |
-| TC-FS-023 | `test_tc_fs_023_unknown_account_raises[income]` | US-3 AC2 | PASS |
-| TC-FS-023 | `test_tc_fs_023_unknown_account_raises[balance]` | US-3 AC2 | PASS |
-| TC-FS-024 | `test_tc_fs_024_unbalanced_multi_line_entry_raises` | R3.1 | PASS |
-| TC-FS-025 | `test_tc_fs_025_unknown_account_outside_period_raises` | A5 (assumed) | PASS |
-| TC-FS-026 | `test_tc_fs_026_validation_message_names_the_problem` | R3.1, R3.2 | PASS |
-| TC-FS-027 | `test_tc_fs_027_cli_prints_golden_values_as_strings` | CLI contract | PASS |
-| TC-FS-028 | `test_tc_fs_028_cli_exits_successfully_on_valid_input` | CLI contract | PASS |
+| TC ID | Covers | Test items | Passed | Failed | Result |
+|---|---|---|---|---|---|
+| TC-FS-001 | US-1 AC1 | 1 | 1 | 0 | Pass |
+| TC-FS-002 | US-1 AC2 | 1 | 1 | 0 | Pass |
+| TC-FS-003 | US-1 AC3 | 1 | 1 | 0 | Pass |
+| TC-FS-004 | US-1 R1.1 inclusive period | 1 | 1 | 0 | Pass |
+| TC-FS-005 | US-1 R1.2/R1.3 contra entries | 1 | 1 | 0 | Pass |
+| TC-FS-006 | Interface: exact Decimal | 1 | 1 | 0 | Pass |
+| TC-FS-007 | US-2 AC1 | 1 | 1 | 0 | Pass |
+| TC-FS-008 | US-2 AC2 | 1 | 1 | 0 | Pass |
+| TC-FS-009 | US-2 AC3 balanced invariant | 5 | 5 | 0 | Pass |
+| TC-FS-010 | US-2 R2.1 as-of inclusion | 1 | 1 | 0 | Pass |
+| TC-FS-011 | US-2 R2.2/R2.3/R2.4 | 1 | 1 | 0 | Pass |
+| TC-FS-012 | US-2 R2.4 current earnings | 1 | 1 | 0 | Pass |
+| TC-FS-013 | US-3 AC1 unbalanced entry | 1 | 1 | 0 | Pass |
+| TC-FS-014 | US-3 AC2 unknown account | 1 | 1 | 0 | Pass |
+| TC-FS-015 | US-3 R3.1 multi-line entry | 1 | 1 | 0 | Pass |
+| TC-FS-016 | US-3 AC1 0.01 imbalance | 1 | 1 | 0 | Pass |
+| TC-FS-017 | US-3 AC2 ledger-wide validation (assumed AS-4) | 1 | 1 | 0 | Pass |
+| TC-FS-018 | Interface: CLI JSON types | 1 | 1 | 0 | Pass |
+| TC-FS-019 | US-3 AC1 via CLI (assumed AS-12) | 1 | 1 | 0 | Pass |
+| TC-FS-020 | Golden `expected.json` oracle | 5 | 5 | 0 | Pass |
 
-## Defects
+Raw evidence: `qa/evidence/pytest-run.log`, `qa/evidence/junit.xml`.
 
-None. No test exposed a behaviour that contradicts `specs/stories.md` or `qa/golden/expected.json`.
+## 5. Defects
 
-## Observations
+None. No test failed, so no defect was raised.
 
-1. The CLI prints a `balance_sheet` block as of `--end` in addition to the `income_statement`. The interface section of the stories only lists `--start/--end`, so this extra output is recorded as an interface observation (A10), not a defect.
-2. `validate()` runs over the whole ledger passed in, before period filtering. This satisfies R3.1/R3.2 under assumption A5, and TC-FS-025 confirms it.
-3. Dates are compared as ISO strings. This is correct for `YYYY-MM-DD` input (A3); non-ISO formats were not tested and are out of scope.
-4. Entries are grouped by `entry_id` across the whole file, not per date (A4). TC-FS-020 covers a three-line entry; no story defines duplicate `entry_id` reuse on different dates.
-5. Expected values came from `specs/stories.md` and `qa/golden/expected.json`. Constructed datasets for liability and refund scenarios were derived from the stated rules, not from the implementation.
+## 6. Observations
 
-## Reproduce
+1. **No functional defect found.** All golden values in `expected.json` and all
+   story acceptance criteria were reproduced by the implementation on the first run.
+2. **Output shape (assumption A1 / AS-6).** `qa/golden/expected.json` carries
+   `start`/`end`/`as_of` echo fields. The Python functions return only the amount
+   fields defined by the stories. The tests therefore compare amounts, not the whole
+   dictionary. This is a documentation ambiguity, not a failure.
+3. **Validation scope (assumption AS-4).** TC-FS-017 confirms that a bad entry
+   outside the requested period still raises `ValueError`. This is the assumed
+   behaviour; the stories do not state the scope explicitly.
+4. **CLI failure mode (assumption AS-12).** On an unbalanced ledger the CLI exits
+   with code 1 and a Python traceback; no statement is printed. This was observed
+   and asserted in TC-FS-019 as an assumed behaviour, not as a stated requirement.
+5. **Exploratory check (not part of the committed suite).** Before writing the
+   suite, 300 randomly generated balanced ledgers were evaluated at five as-of
+   dates; the `balanced` invariant held in every case. This is supporting evidence
+   for US-2 AC3, not a substitute for TC-FS-009.
+6. **No rounding or quantisation** is applied; Decimal values are exact
+   (TC-FS-006 confirms 0.1 + 0.2 = 0.3 exactly).
 
-```
-python -m pytest -v qa/tests --junitxml=qa/evidence/junit.xml
-```
+## 7. Verdict
+
+The implementation satisfies every acceptance criterion in `specs/stories.md`
+for the tested scenarios. QA status: **PASS** (28/28 test items, 20/20 test case IDs).
