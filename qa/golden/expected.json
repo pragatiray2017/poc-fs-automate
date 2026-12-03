@@ -1,0 +1,41 @@
+{
+  "income_statement": [
+    {
+      "start": "2026-01-01",
+      "end": "2026-01-31",
+      "revenue": "3500",
+      "expenses": "1200",
+      "net_income": "2300"
+    },
+    {
+      "start": "2026-01-01",
+      "end": "2026-01-15",
+      "revenue": "3000",
+      "expenses": "0",
+      "net_income": "3000"
+    },
+    {
+      "start": "2025-12-01",
+      "end": "2025-12-31",
+      "revenue": "0",
+      "expenses": "0",
+      "net_income": "0"
+    }
+  ],
+  "balance_sheet": [
+    {
+      "as_of": "2026-01-31",
+      "assets": "12300",
+      "liabilities": "0",
+      "equity": "12300",
+      "balanced": true
+    },
+    {
+      "as_of": "2026-01-01",
+      "assets": "10000",
+      "liabilities": "0",
+      "equity": "10000",
+      "balanced": true
+    }
+  ]
+}

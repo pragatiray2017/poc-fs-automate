@@ -1,0 +1,7 @@
+code,name,type
+1000,Cash,asset
+1100,Accounts Receivable,asset
+2000,Accounts Payable,liability
+3000,Owner Equity,equity
+4000,Sales Revenue,revenue
+5000,Rent Expense,expense
