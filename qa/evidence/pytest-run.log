@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/project/poc-fs-automate
+collecting ... collected 29 items
+
+qa/tests/test_balance_sheet.py::test_tc_fs_012_balance_sheet_as_of_january_31 PASSED [  3%]
+qa/tests/test_balance_sheet.py::test_tc_fs_013_balance_sheet_as_of_january_1 PASSED [  6%]
+qa/tests/test_balance_sheet.py::test_tc_fs_014_balance_sheet_as_of_date_inclusive PASSED [ 10%]
+qa/tests/test_balance_sheet.py::test_tc_fs_015_balance_sheet_before_any_transaction PASSED [ 13%]
+qa/tests/test_balance_sheet.py::test_tc_fs_016_liabilities_are_credit_balances PASSED [ 17%]
+qa/tests/test_balance_sheet.py::test_tc_fs_017_equity_includes_current_earnings PASSED [ 20%]
+qa/tests/test_balance_sheet.py::test_tc_fs_018_balance_sheet_stays_balanced_on_every_date PASSED [ 24%]
+qa/tests/test_balance_sheet.py::test_tc_fs_019_balance_sheet_return_types PASSED [ 27%]
+qa/tests/test_balance_sheet.py::test_tc_fs_020_multi_line_entry_is_balanced PASSED [ 31%]
+qa/tests/test_cli.py::test_tc_fs_027_cli_prints_golden_values_as_strings PASSED [ 34%]
+qa/tests/test_cli.py::test_tc_fs_028_cli_exits_successfully_on_valid_input PASSED [ 37%]
+qa/tests/test_income_statement.py::test_tc_fs_001_income_statement_full_january PASSED [ 41%]
+qa/tests/test_income_statement.py::test_tc_fs_002_income_statement_first_half_of_january PASSED [ 44%]
+qa/tests/test_income_statement.py::test_tc_fs_003_income_statement_empty_period PASSED [ 48%]
+qa/tests/test_income_statement.py::test_tc_fs_004_income_statement_single_day PASSED [ 51%]
+qa/tests/test_income_statement.py::test_tc_fs_005_income_statement_start_date_inclusive PASSED [ 55%]
+qa/tests/test_income_statement.py::test_tc_fs_006_revenue_is_credits_minus_debits PASSED [ 58%]
+qa/tests/test_income_statement.py::test_tc_fs_007_expenses_are_debits_minus_credits PASSED [ 62%]
+qa/tests/test_income_statement.py::test_tc_fs_008_income_statement_start_after_end PASSED [ 65%]
+qa/tests/test_income_statement.py::test_tc_fs_009_income_statement_values_are_decimal PASSED [ 68%]
+qa/tests/test_income_statement.py::test_tc_fs_010_income_statement_aggregates_accounts PASSED [ 72%]
+qa/tests/test_validation.py::test_tc_fs_021_unbalanced_entry_raises_from_income_statement PASSED [ 75%]
+qa/tests/test_validation.py::test_tc_fs_022_unbalanced_entry_raises_from_balance_sheet PASSED [ 79%]
+qa/tests/test_validation.py::test_tc_fs_023_unknown_account_raises[income] PASSED [ 82%]
+qa/tests/test_validation.py::test_tc_fs_023_unknown_account_raises[balance] PASSED [ 86%]
+qa/tests/test_validation.py::test_tc_fs_024_unbalanced_multi_line_entry_raises PASSED [ 89%]
+qa/tests/test_validation.py::test_tc_fs_025_unknown_account_outside_period_raises PASSED [ 93%]
+qa/tests/test_validation.py::test_tc_fs_026_validation_message_names_the_problem PASSED [ 96%]
+qa/tests/test_validation.py::test_tc_fs_011_blank_amounts_load_as_zero PASSED [100%]
+
+- generated xml file: /workspace/project/poc-fs-automate/qa/evidence/junit.xml -
+============================== 29 passed in 0.15s ==============================
