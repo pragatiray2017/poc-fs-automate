@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/project/poc-fs-automate
+collecting ... collected 28 items
+
+qa/tests/test_balance_sheet.py::test_tc_fs_007_balance_sheet_as_of_january_31 PASSED [  3%]
+qa/tests/test_balance_sheet.py::test_tc_fs_008_balance_sheet_as_of_january_01 PASSED [  7%]
+qa/tests/test_balance_sheet.py::test_tc_fs_009_balanced_invariant_holds[2025-12-31] PASSED [ 10%]
+qa/tests/test_balance_sheet.py::test_tc_fs_009_balanced_invariant_holds[2026-01-01] PASSED [ 14%]
+qa/tests/test_balance_sheet.py::test_tc_fs_009_balanced_invariant_holds[2026-01-15] PASSED [ 17%]
+qa/tests/test_balance_sheet.py::test_tc_fs_009_balanced_invariant_holds[2026-01-31] PASSED [ 21%]
+qa/tests/test_balance_sheet.py::test_tc_fs_009_balanced_invariant_holds[2026-02-28] PASSED [ 25%]
+qa/tests/test_balance_sheet.py::test_tc_fs_010_as_of_date_is_inclusive PASSED [ 28%]
+qa/tests/test_balance_sheet.py::test_tc_fs_011_liabilities_and_equity_accounts PASSED [ 32%]
+qa/tests/test_balance_sheet.py::test_tc_fs_012_equity_includes_current_earnings PASSED [ 35%]
+qa/tests/test_cli.py::test_tc_fs_018_cli_json_values_and_types PASSED    [ 39%]
+qa/tests/test_cli.py::test_tc_fs_019_cli_rejects_unbalanced_ledger PASSED [ 42%]
+qa/tests/test_golden_expected.py::test_tc_fs_020_income_statement_matches_expected[2026-01-01..2026-01-31] PASSED [ 46%]
+qa/tests/test_golden_expected.py::test_tc_fs_020_income_statement_matches_expected[2026-01-01..2026-01-15] PASSED [ 50%]
+qa/tests/test_golden_expected.py::test_tc_fs_020_income_statement_matches_expected[2025-12-01..2025-12-31] PASSED [ 53%]
+qa/tests/test_golden_expected.py::test_tc_fs_020_balance_sheet_matches_expected[2026-01-31] PASSED [ 57%]
+qa/tests/test_golden_expected.py::test_tc_fs_020_balance_sheet_matches_expected[2026-01-01] PASSED [ 60%]
+qa/tests/test_income_statement.py::test_tc_fs_001_income_statement_full_january PASSED [ 64%]
+qa/tests/test_income_statement.py::test_tc_fs_002_income_statement_first_half_january PASSED [ 67%]
+qa/tests/test_income_statement.py::test_tc_fs_003_income_statement_empty_period PASSED [ 71%]
+qa/tests/test_income_statement.py::test_tc_fs_004_period_boundaries_are_inclusive PASSED [ 75%]
+qa/tests/test_income_statement.py::test_tc_fs_005_contra_entries_are_netted PASSED [ 78%]
+qa/tests/test_income_statement.py::test_tc_fs_006_decimal_arithmetic_is_exact PASSED [ 82%]
+qa/tests/test_validation.py::test_tc_fs_013_unbalanced_entry_rejected PASSED [ 85%]
+qa/tests/test_validation.py::test_tc_fs_014_unknown_account_rejected PASSED [ 89%]
+qa/tests/test_validation.py::test_tc_fs_015_multi_line_entry_accepted PASSED [ 92%]
+qa/tests/test_validation.py::test_tc_fs_016_small_imbalance_rejected PASSED [ 96%]
+qa/tests/test_validation.py::test_tc_fs_017_unknown_account_outside_period_rejected PASSED [100%]
+
+- generated xml file: /workspace/project/poc-fs-automate/qa/evidence/junit.xml -
+============================== 28 passed in 0.16s ==============================
