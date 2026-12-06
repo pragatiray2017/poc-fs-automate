@@ -1,0 +1,39 @@
+name: openhands-labels
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  openhands-review:
+    if: github.event.label.name == 'openhands-review'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: All-Hands-AI/openhands-github-action@v1
+        with:
+          openhands-api-key: ${{ secrets.OPENHANDS_API_KEY }}
+          selected-branch: ${{ github.event.pull_request.head.ref }}
+          poll: "false"
+          prompt: |
+            Review pull request #${{ github.event.pull_request.number }} against specs/stories.md.
+            Check each acceptance criterion and post your findings as a comment on the PR.
+            Do not change qa/golden/* or any expected values.
+
+  openhands-golden:
+    if: github.event.label.name == 'openhands-golden'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: All-Hands-AI/openhands-github-action@v1
+        with:
+          openhands-api-key: ${{ secrets.OPENHANDS_API_KEY }}
+          selected-branch: ${{ github.event.pull_request.head.ref }}
+          poll: "false"
+          prompt: |
+            On pull request #${{ github.event.pull_request.number }}, run the tests
+            (python -m pytest -v qa/tests) and compare the results to the golden values
+            in qa/golden and specs/stories.md. Report any mismatch as a comment on the PR.
+            Never edit golden values to make a test pass.
