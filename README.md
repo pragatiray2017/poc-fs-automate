@@ -12,3 +12,5 @@ Adding a label to a pull request starts an OpenHands Cloud conversation
 | `openhands-golden` | Runs `qa/tests` and compares results to the golden values; reports mismatches |
 
 `needs-qa lead-review` is a manual merge gate and does not trigger OpenHands.
+
+label test testing PR
