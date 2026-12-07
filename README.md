@@ -13,4 +13,4 @@ Adding a label to a pull request starts an OpenHands Cloud conversation
 
 `needs-qa lead-review` is a manual merge gate and does not trigger OpenHands.
 
-label test 2
+label test testing PR
