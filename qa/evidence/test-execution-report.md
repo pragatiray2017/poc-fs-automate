@@ -4,97 +4,87 @@
 
 | Field | Value |
 |---|---|
-| Execution ID | QA-RUN-20261203-01 |
-| Date | 2026-12-03 |
+| Execution ID | QA-RUN-20261208-01 |
+| Date | 2026-12-08 |
 | Repository | pragatiray2017/poc-fs-automate |
-| Branch | pragati (baseline commit 300ef75) |
+| Baseline branch | `pragati` at `847b702` (unchanged) |
+| Work branch | `qa/minifs-rerun-20261208` |
 | Requirement baseline | `specs/stories.md` |
 | Oracle | `qa/golden/expected.json`, `specs/stories.md` |
 | Test design | `qa/design/test-design.md` |
+| Data | `qa/golden/` used read-only and unmodified |
 
 ## 2. Environment
 
 | Field | Value |
 |---|---|
-| OS | Linux |
-| Python | 3.13.15 (`/usr/local/bin/python`) |
+| OS | Linux 6.8.0 (x86_64, glibc 2.41) |
+| Python | 3.13.15 (`/usr/local/bin/python3`) |
 | pytest | 9.2.0 |
-| pluggy | 1.7.0 |
 | Command | `set -o pipefail; python -m pytest -v qa/tests --junitxml=qa/evidence/junit.xml 2>&1 \| tee qa/evidence/pytest-run.log` |
 | Working directory | repository root |
-| Data | `qa/golden/` (unmodified) |
+| Duration | 0.18 s |
 
 ## 3. Summary
 
 | Metric | Value |
 |---|---|
-| Total test items | 28 |
+| Test items collected | 28 |
 | Passed | 28 |
 | Failed | 0 |
-| Blocked | 0 |
-| Skipped | 0 |
+| Errors | 0 |
+| Skipped / blocked | 0 |
 | Pass rate | 100% |
-| Test case IDs | 20 |
-| Test case IDs passed | 20 |
+| Test case IDs covered | 20 / 20 |
 | Defects found | 0 |
-| Wall time | 0.16 s |
 
-Every acceptance criterion in `specs/stories.md` maps to at least one executed test
-(see `qa/design/test-design.md`, section 2).
+Machine-readable evidence: `qa/evidence/junit.xml`
+(`tests="28" failures="0" errors="0" skipped="0"`).
+Full console log: `qa/evidence/pytest-run.log`.
 
-## 4. Results by test case ID
+## 4. Coverage by story
 
-| TC ID | Covers | Test items | Passed | Failed | Result |
-|---|---|---|---|---|---|
-| TC-FS-001 | US-1 AC1 | 1 | 1 | 0 | Pass |
-| TC-FS-002 | US-1 AC2 | 1 | 1 | 0 | Pass |
-| TC-FS-003 | US-1 AC3 | 1 | 1 | 0 | Pass |
-| TC-FS-004 | US-1 R1.1 inclusive period | 1 | 1 | 0 | Pass |
-| TC-FS-005 | US-1 R1.2/R1.3 contra entries | 1 | 1 | 0 | Pass |
-| TC-FS-006 | Interface: exact Decimal | 1 | 1 | 0 | Pass |
-| TC-FS-007 | US-2 AC1 | 1 | 1 | 0 | Pass |
-| TC-FS-008 | US-2 AC2 | 1 | 1 | 0 | Pass |
-| TC-FS-009 | US-2 AC3 balanced invariant | 5 | 5 | 0 | Pass |
-| TC-FS-010 | US-2 R2.1 as-of inclusion | 1 | 1 | 0 | Pass |
-| TC-FS-011 | US-2 R2.2/R2.3/R2.4 | 1 | 1 | 0 | Pass |
-| TC-FS-012 | US-2 R2.4 current earnings | 1 | 1 | 0 | Pass |
-| TC-FS-013 | US-3 AC1 unbalanced entry | 1 | 1 | 0 | Pass |
-| TC-FS-014 | US-3 AC2 unknown account | 1 | 1 | 0 | Pass |
-| TC-FS-015 | US-3 R3.1 multi-line entry | 1 | 1 | 0 | Pass |
-| TC-FS-016 | US-3 AC1 0.01 imbalance | 1 | 1 | 0 | Pass |
-| TC-FS-017 | US-3 AC2 ledger-wide validation (assumed AS-4) | 1 | 1 | 0 | Pass |
-| TC-FS-018 | Interface: CLI JSON types | 1 | 1 | 0 | Pass |
-| TC-FS-019 | US-3 AC1 via CLI (assumed AS-12) | 1 | 1 | 0 | Pass |
-| TC-FS-020 | Golden `expected.json` oracle | 5 | 5 | 0 | Pass |
+Counts below are the 28 collected items grouped by the story each item exercises;
+each item is counted once.
 
-Raw evidence: `qa/evidence/pytest-run.log`, `qa/evidence/junit.xml`.
+| Story | Acceptance criteria | Test items | Result |
+|---|---|---|---|
+| US-1 Income statement | AC1, AC2, AC3 + inclusive period boundaries, sign rules, contra entries | 9 | pass |
+| US-2 Balance sheet | AC1, AC2, AC3 + inclusive as-of date, equity/current-earnings rules, balanced invariant | 12 | pass |
+| US-3 Input validation | AC1, AC2 + multi-line and out-of-period entries | 5 | pass |
+| Interface / CLI | `Decimal` amounts, CLI JSON string types, CLI non-zero exit on invalid input | 2 | pass |
 
-## 5. Defects
+Test case IDs TC-FS-001 … TC-FS-020 are all exercised. Every acceptance criterion
+in `specs/stories.md` maps to at least one executed test case (see the traceability
+table in `qa/design/test-design.md`).
 
-None. No test failed, so no defect was raised.
+## 5. Assumptions
+
+The stories leave some behaviour unspecified. The suite asserts the following
+assumptions; each is marked "assumed" in `qa/design/requirements-analysis.md`.
+
+1. **AS-1** Dates are ISO `YYYY-MM-DD` strings.
+2. **AS-2** `start`, `end`, and `as_of` are strings, not `datetime.date` objects.
+3. **AS-3** A blank debit or credit cell means zero.
+4. **AS-4** Validation covers the whole ledger, including entries outside the requested period.
+5. **AS-5** An unknown-account `ValueError` is raised by the statement functions, not by `load_lines`.
+6. **AS-6** Statement functions return only the amount fields; `start`/`end`/`as_of` in `expected.json` are scenario metadata.
+7. **AS-7** `balanced` is a Python `bool`, serialised as JSON `true`/`false`.
+8. **AS-8** Revenue and expenses are net figures, so contra entries reduce them.
+9. **AS-9** No rounding or quantisation is applied to `Decimal` results.
+10. **AS-10** An empty ledger (header only) is valid and yields zeros.
+11. **AS-11** The CLI uses `--end` as the balance-sheet as-of date.
+12. **AS-12** The CLI exits non-zero on invalid input rather than printing a statement.
 
 ## 6. Observations
 
-1. **No functional defect found.** All golden values in `expected.json` and all
-   story acceptance criteria were reproduced by the implementation on the first run.
-2. **Output shape (assumption A1 / AS-6).** `qa/golden/expected.json` carries
-   `start`/`end`/`as_of` echo fields. The Python functions return only the amount
-   fields defined by the stories. The tests therefore compare amounts, not the whole
-   dictionary. This is a documentation ambiguity, not a failure.
-3. **Validation scope (assumption AS-4).** TC-FS-017 confirms that a bad entry
-   outside the requested period still raises `ValueError`. This is the assumed
-   behaviour; the stories do not state the scope explicitly.
-4. **CLI failure mode (assumption AS-12).** On an unbalanced ledger the CLI exits
-   with code 1 and a Python traceback; no statement is printed. This was observed
-   and asserted in TC-FS-019 as an assumed behaviour, not as a stated requirement.
-5. **Exploratory check (not part of the committed suite).** Before writing the
-   suite, 300 randomly generated balanced ledgers were evaluated at five as-of
-   dates; the `balanced` invariant held in every case. This is supporting evidence
-   for US-2 AC3, not a substitute for TC-FS-009.
-6. **No rounding or quantisation** is applied; Decimal values are exact
-   (TC-FS-006 confirms 0.1 + 0.2 = 0.3 exactly).
+- All 28 items pass on the current `pragati` baseline (`847b702`); no regressions
+  were observed after the documentation change merged in PR #6.
+- `qa/golden/` was read only; `git status` shows no modification to the golden data.
+- This run re-executed the existing suite in `qa/tests/`; it added or altered no
+  test logic and no application code.
 
-## 7. Verdict
+## 7. Conclusion
 
-The implementation satisfies every acceptance criterion in `specs/stories.md`
-for the tested scenarios. QA status: **PASS** (28/28 test items, 20/20 test case IDs).
+QA from stories for `minifs` passes: 28/28 test items, 20/20 test cases, 0 defects,
+100% pass rate against the `qa/golden/` oracle and the `specs/stories.md` rules.
